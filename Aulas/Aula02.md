@@ -21,11 +21,22 @@ então <comando>
 Quando mais de uma ação precisa ser executada dentro do `então` ou do `senão`, agrupam-se as instruções delimitando-as com `início` e `fim`, formando sintaticamente um único comando composto.
 
 ```pascal
-se (nota1 >= 6) e (nota2 >= 6) e (nota3 >= 6)
-então início
-    média <- (nota1 + nota2 + nota3) / 3
-    escrever (média)
-fim
+algoritmo "Selecao_Simples"
+var
+   nota1, nota2, nota3, media: real
+inicio
+   escreva("Digite a nota 1: ")
+   leia(nota1)
+   escreva("Digite a nota 2: ")
+   leia(nota2)
+   escreva("Digite a nota 3: ")
+   leia(nota3)
+
+   se (nota1 >= 6) e (nota2 >= 6) e (nota3 >= 6) entao
+      media <- (nota1 + nota2 + nota3) / 3
+      escreval("Media: ", media:4:2)
+   fimse
+fimalgoritmo
 
 ```
 
@@ -51,13 +62,30 @@ senão escrever ('Reprovado')
 Permitem avaliar regras hierárquicas sucessivas. Uma vez encontrada uma condição verdadeira, os ramos subsequentes contidos na cláusula `senão` não são avaliados, economizando processamento computacional em relação a múltiplos `se` independentes.
 
 ```pascal
-se média >= 9.0
-então conceito <- 'A'
-senão se média >= 7.5
-    então conceito <- 'B'
-    senão se média >= 6.0
-        então conceito <- 'C'
-        senão conceito <- 'D'
+algoritmo "Selecao_Aninhada"
+var
+   media: real
+   conceito: caractere
+inicio
+   escreva("Digite a media do aluno: ")
+   leia(media)
+
+   se media >= 9.0 entao
+      conceito <- "A"
+   senao
+      se media >= 7.5 entao
+         conceito <- "B"
+      senao
+         se media >= 6.0 entao
+            conceito <- "C"
+         senao
+            conceito <- "D"
+         fimse
+      fimse
+   fimse
+
+   escreval("Conceito: ", conceito)
+fimalgoritmo
 ```
 
 ### 2. Comando de Seleção Múltipla (`caso ... seja`)
@@ -95,37 +123,44 @@ Em pipelines de ingestão para Big Data e e-commerce, precisamos validar a integ
 ### Implementação do Algoritmo em Pseudocódigo Estruturado
 
 ```pascal
-Algoritmo FaturamentoTransacoes
-{PROCESSA VENDAS DE LIVROS ATE O CODIGO DE TERMINO 'F'}
+algoritmo "FaturamentoTransacoes"
+// PROCESSA VENDAS DE LIVROS ATE O CODIGO DE TERMINO "F"
+var
+   codigo: caractere
+   quantidade: inteiro
+   valorPagar: real
+inicio
+   escreva("Digite o codigo do livro (A, B, C ou F para sair): ")
+   leia(codigo)
 
-Entradas: codigo (caractere), quantidade (inteiro)
-Saídas: valorPagar (real)
+   enquanto codigo <> "F" faca
+      escreva("Digite a quantidade vendida: ")
+      leia(quantidade)
 
-início
-    ler (codigo)
-    enquanto codigo <> 'F' faça
-    início
-        ler (quantidade)
-        caso codigo seja
-            'A': valorPagar <- quantidade * 10
-            'B': valorPagar <- quantidade * 20
-            'C': valorPagar <- quantidade * 30
-            senão início
-                valorPagar <- 0
-                escrever ('Código de item inválido!')
-            fim
-        fim caso
-        
-        se valorPagar > 0
-        então início
-            escrever (valorPagar)
-            se quantidade > 10
-            então escrever ('Aviso: Lote com mais de 10 unidades vendidas.')
-        fim
-        
-        ler (codigo) {Leitura do próximo registro ou sentinela de parada}
-    fim
-fim
+      escolha codigo
+         caso "A"
+            valorPagar <- quantidade * 10
+         caso "B"
+            valorPagar <- quantidade * 20
+         caso "C"
+            valorPagar <- quantidade * 30
+         outrocaso
+            valorPagar <- 0
+            escreval("Codigo de item invalido!")
+      fimescolha
+
+      se valorPagar > 0 entao
+         escreval("Valor a pagar: R$ ", valorPagar:4:2)
+         se quantidade > 10 entao
+            escreval("Aviso: Lote com mais de 10 unidades vendidas.")
+         fimse
+      fimse
+
+      escreval("")
+      escreva("Digite o proximo codigo (A, B, C ou F para sair): ")
+      leia(codigo) // Leitura do proximo registro ou sentinela de parada
+   fimenquanto
+fimalgoritmo
 
 ```
 
