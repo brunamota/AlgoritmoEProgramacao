@@ -191,7 +191,7 @@ flowchart LR
 
 Vamos simular a execução do algoritmo com as seguintes entradas digitadas pelo usuário: `20.0`, `99.0` *(inválida)*, `30.0`, `25.0`, `25.0`.
 
-### 1. Rastreamento do Preenchimento do Vetor
+### Rastreamento do Preenchimento do Vetor
 
 | Iteração (`i`) | Valor Lido | Validação (`-50 <= temp <= 60`) | Estado do Vetor `temperaturas` |
 | --- | --- | --- | --- |
@@ -200,16 +200,3 @@ Vamos simular a execução do algoritmo com as seguintes entradas digitadas pelo
 | **2** | `30.0` | Verdadeiro (sai do `repita`) | `[20.0, 30.0, -, -]` |
 | **3** | `25.0` | Verdadeiro (sai do `repita`) | `[20.0, 30.0, 25.0, -]` |
 | **4** | `25.0` | Verdadeiro (sai do `repita`) | `[20.0, 30.0, 25.0, 25.0]` |
-
-### 2. Rastreamento dos Subprogramas
-
-* **Chamada `CalcularMedia(temperaturas)`:**
-    * `soma` acumula: $0 \rightarrow 20.0 \rightarrow 50.0 \rightarrow 75.0 \rightarrow 100.0$.
-    * Retorno da função: $100.0 / 4 = \mathbf{25.0}$ (armazenado em `media`).
-
-* **Chamada `EncontrarMaior(temperaturas, maiorTemp)`:**
-    * `pico` inicia com `dados[1]` = `20.0`.
-    * `k = 2`: `30.0 > 20.0` (V) $\rightarrow$ `pico` = `30.0`.
-    * `k = 3`: `25.0 > 30.0` (F) $\rightarrow$ mantém `30.0`.
-    * `k = 4`: `25.0 > 30.0` (F) $\rightarrow$ mantém `30.0`.
-* Como `pico` é passado por referência (`ref`), `maiorTemp` no programa principal passa a valer **`30.0`**.
