@@ -45,10 +45,19 @@ fimalgoritmo
 Garante a execução de **um de dois caminhos mutuamente exclusivos** a partir de um único teste booleano.
 
 ```pascal
-se média >= 6.0
-então escrever ('Aprovado')
-senão escrever ('Reprovado')
+algoritmo "Selecao_Dupla"
+var
+   media: real
+inicio
+   escreva("Digite a media do aluno: ")
+   leia(media)
 
+   se media >= 6.0 entao
+      escreval("Aprovado")
+   senao
+      escreval("Reprovado")
+   fimse
+fimalgoritmo
 ```
 
 * **Simbologia ANSI em Fluxograma:** O bloco de decisão é representado por um **losango**, que possui obrigatoriamente uma linha de entrada e **duas linhas de saída identificadas** (`verdadeiro` e `falso`).
