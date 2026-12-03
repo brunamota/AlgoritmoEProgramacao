@@ -8,9 +8,9 @@ Na aula anterior, utilizamos o `enquanto/faça` para processar lotes de tamanho 
 
 | Estrutura | Avaliação da Condição | Quando Utilizar? |
 | --- | --- | --- |
-| **`para / faça`** | Prévia (por contagem) | Quando o número de repetições ou o intervalo de variação é previamente conhecido (ex.: 30 alunos, 24 horas). |
-| **`enquanto / faça`** | Prévia (lógica) | Quando o número de repetições é indefinido e o bloco pode não ser executado nenhuma vez (0 ou mais vezes). |
-| **`repita / até`** | Posterior (lógica) | Quando o bloco precisa ser executado **pelo menos uma vez** (ex.: menus e validação de dados de entrada).|
+| **`para/faça`** | Prévia (por contagem) | Quando o número de repetições ou o intervalo de variação é previamente conhecido (ex.: 30 alunos, 24 horas). |
+| **`enquanto/faça`** | Prévia (lógica) | Quando o número de repetições é indefinido e o bloco pode não ser executado nenhuma vez (0 ou mais vezes). |
+| **`repita/até`** | Posterior (lógica) | Quando o bloco precisa ser executado **pelo menos uma vez** (ex.: menus e validação de dados de entrada).|
 
 #### Garantia de Consistência com `repita/até`
 
@@ -41,30 +41,20 @@ fim
 
 ```
 
-#### Repetição com Avaliação Posterior (`repita / até`)
+#### Repetição por Contagem (`para / faça`)
 
-O comando `repita / até` executa o bloco de instruções primeiro e só avalia a expressão lógica **ao final**. Se o resultado for **falso**, o laço se repete; quando for **verdadeiro**, a repetição é encerrada. Isso garante que os comandos sejam executados **pelo menos uma vez** — e dispensa o uso de `início ... fim`, pois a própria cláusula `até` delimita o bloco.
-
-```pascal
-{Executa o menu ao menos uma vez até o usuário escolher sair}
-repita
-    escrever ('1 - Cadastrar | 2 - Consultar | 0 - Sair')
-    ler (opcao)
-até opcao = 0
-
-```
-
-#### Garantia de Consistência com `repita / até`
-
-Sempre que um dado é lido, devemos validar se ele está dentro de um intervalo aceitável antes de processá-lo. Como a leitura precisa ocorrer ao menos uma vez, o `repita / até` é a estrutura mais indicada para rejeitar entradas inválidas:
+O comando `para / faça` é indicado quando o número de repetições (ou o intervalo de variação) é **previamente conhecido**. No próprio cabeçalho são definidos a variável de controle, seu valor inicial, o incremento (positivo ou negativo, que pode ser omitido quando for `1`) e o valor final. Como boa prática, não se deve alterar o valor da variável de controle dentro do laço, e recomenda-se o uso de constantes para definir limites fixos.
 
 ```pascal
-repita
-    escrever ('Informe uma temperatura válida (-50 a 60 °C):')
-    ler (temp)
-    se (temp < -50) ou (temp > 60)
-    então escrever ('Valor fora do intervalo! Tente novamente.')
-até (temp >= -50) e (temp <= 60)
+{Lê e calcula a média de 30 alunos usando uma constante como limite}
+Constante: NALUNOS = 30
+
+para contador de 1 incr 1 até NALUNOS faça
+início
+    ler (nota1, nota2, nota3)
+    média <- (nota1 + nota2 + nota3) / 3
+    escrever (contador, média)
+fim
 
 ```
 
