@@ -4,7 +4,7 @@
 
 Na aula anterior, utilizamos o `enquanto/faça` para processar lotes de tamanho desconhecido. Para completar o domínio das estruturas de repetição, precisamos conhecer o `para/faça` e o `repita/até`, sabendo exatamente quando aplicar cada um.
 
-### 1. Guia Rápido de Seleção de Laços
+### Guia Rápido de Seleção de Laços
 
 | Estrutura | Avaliação da Condição | Quando Utilizar? |
 | --- | --- | --- |
@@ -12,9 +12,51 @@ Na aula anterior, utilizamos o `enquanto/faça` para processar lotes de tamanho 
 | **`enquanto / faça`** | Prévia (lógica) | Quando o número de repetições é indefinido e o bloco pode não ser executado nenhuma vez (0 ou mais vezes). |
 | **`repita / até`** | Posterior (lógica) | Quando o bloco precisa ser executado **pelo menos uma vez** (ex.: menus e validação de dados de entrada).|
 
-### 2. Garantia de Consistência com `repita/até`
+#### Garantia de Consistência com `repita/até`
 
 Sempre que um dado é lido, devemos validar se ele está dentro de um intervalo aceitável antes de processá-lo. Como a leitura precisa ocorrer ao menos uma vez, o `repita/até` é a estrutura mais indicada:
+
+```pascal
+repita
+    escrever ('Informe uma temperatura válida (-50 a 60 °C):')
+    ler (temp)
+    se (temp < -50) ou (temp > 60)
+    então escrever ('Valor fora do intervalo! Tente novamente.')
+até (temp >= -50) e (temp <= 60)
+
+```
+
+#### Repetição com Avaliação Prévia (`enquanto / faça`)
+
+O comando `enquanto / faça` testa a expressão lógica **antes** de executar o bloco de instruções. Enquanto a condição resultar em **verdadeiro**, o comando (simples ou composto) é repetido; se a condição já iniciar como **falsa**, o laço não é executado nenhuma vez. Para evitar *loops* infinitos, alguma variável envolvida na condição precisa ser alterada dentro do próprio laço.
+
+```pascal
+{Processa leituras até receber um valor negativo (marca de parada)}
+ler (nota)
+enquanto nota >= 0 faça
+início
+    escrever ('Nota registrada: ', nota)
+    ler (nota) {Altera a variável de controle para a próxima avaliação}
+fim
+
+```
+
+#### Repetição com Avaliação Posterior (`repita / até`)
+
+O comando `repita / até` executa o bloco de instruções primeiro e só avalia a expressão lógica **ao final**. Se o resultado for **falso**, o laço se repete; quando for **verdadeiro**, a repetição é encerrada. Isso garante que os comandos sejam executados **pelo menos uma vez** — e dispensa o uso de `início ... fim`, pois a própria cláusula `até` delimita o bloco.
+
+```pascal
+{Executa o menu ao menos uma vez até o usuário escolher sair}
+repita
+    escrever ('1 - Cadastrar | 2 - Consultar | 0 - Sair')
+    ler (opcao)
+até opcao = 0
+
+```
+
+#### Garantia de Consistência com `repita / até`
+
+Sempre que um dado é lido, devemos validar se ele está dentro de um intervalo aceitável antes de processá-lo. Como a leitura precisa ocorrer ao menos uma vez, o `repita / até` é a estrutura mais indicada para rejeitar entradas inválidas:
 
 ```pascal
 repita
