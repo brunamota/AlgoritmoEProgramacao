@@ -213,15 +213,3 @@ Vamos simular a execução do algoritmo com as seguintes entradas digitadas pelo
 * `k = 3`: `25.0 > 30.0` (F) $\rightarrow$ mantém `30.0`.
 * `k = 4`: `25.0 > 30.0` (F) $\rightarrow$ mantém `30.0`.
 * Como `pico` é passado por referência (`ref`), `maiorTemp` no programa principal passa a valer **`30.0`**.
-
-
-## 🛠️ Exercício Prático Proposto (Para o AVA / Moodle)
-
-**Problema — Controle de Estoque Modularizado:**
-Uma empresa de logística precisa controlar o estoque de **5 produtos** armazenados em um vetor de inteiros chamado `estoque`. Desenvolva um algoritmo modular em pseudolinguagem que:
-
-1. Utilize um laço `para/faça` combinado com `repita/até` para ler a quantidade de cada produto, garantindo que nenhum valor negativo seja aceito (`estoque[i] >= 0`).
-2. Crie um **Procedimento** chamado `ReporEstoque` que receba o vetor por referência e acrescente `10` unidades a cada produto.
-3. Crie uma **Função** chamada `TotalItens` que receba o vetor e retorne a soma total de itens armazenados no estoque.
-4. No programa principal, exiba o vetor atualizado e o total geral de itens.
-5.  Realize o **teste de mesa** para as entradas: `35`, `-5` *(inválido)*, `20`, `48`, `12`, `27`.
