@@ -204,12 +204,12 @@ Vamos simular a execução do algoritmo com as seguintes entradas digitadas pelo
 ### 2. Rastreamento dos Subprogramas
 
 * **Chamada `CalcularMedia(temperaturas)`:**
-* `soma` acumula: $0 \rightarrow 20.0 \rightarrow 50.0 \rightarrow 75.0 \rightarrow 100.0$.
-* Retorno da função: $100.0 / 4 = \mathbf{25.0}$ (armazenado em `media`).
+    * `soma` acumula: $0 \rightarrow 20.0 \rightarrow 50.0 \rightarrow 75.0 \rightarrow 100.0$.
+    * Retorno da função: $100.0 / 4 = \mathbf{25.0}$ (armazenado em `media`).
 
 * **Chamada `EncontrarMaior(temperaturas, maiorTemp)`:**
-* `pico` inicia com `dados[1]` = `20.0`.
-* `k = 2`: `30.0 > 20.0` (V) $\rightarrow$ `pico` = `30.0`.
-* `k = 3`: `25.0 > 30.0` (F) $\rightarrow$ mantém `30.0`.
-* `k = 4`: `25.0 > 30.0` (F) $\rightarrow$ mantém `30.0`.
+    * `pico` inicia com `dados[1]` = `20.0`.
+    * `k = 2`: `30.0 > 20.0` (V) $\rightarrow$ `pico` = `30.0`.
+    * `k = 3`: `25.0 > 30.0` (F) $\rightarrow$ mantém `30.0`.
+    * `k = 4`: `25.0 > 30.0` (F) $\rightarrow$ mantém `30.0`.
 * Como `pico` é passado por referência (`ref`), `maiorTemp` no programa principal passa a valer **`30.0`**.
