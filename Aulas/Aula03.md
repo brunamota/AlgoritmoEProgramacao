@@ -17,12 +17,20 @@ Na aula anterior, utilizamos o `enquanto/faça` para processar lotes de tamanho 
 Sempre que um dado é lido, devemos validar se ele está dentro de um intervalo aceitável antes de processá-lo. Como a leitura precisa ocorrer ao menos uma vez, o `repita/até` é a estrutura mais indicada:
 
 ```pascal
-repita
-    escrever ('Informe uma temperatura válida (-50 a 60 °C):')
-    ler (temp)
-    se (temp < -50) ou (temp > 60)
-    então escrever ('Valor fora do intervalo! Tente novamente.')
-até (temp >= -50) e (temp <= 60)
+algoritmo "Consistencia_Repita"
+var
+   temp: real
+inicio
+   repita
+      escreva("Informe uma temperatura valida (-50 a 60 C): ")
+      leia(temp)
+      se (temp < -50) ou (temp > 60) entao
+         escreval("Valor fora do intervalo! Tente novamente.")
+      fimse
+   ate (temp >= -50) e (temp <= 60)
+   
+   escreval("Temperatura aceita: ", temp)
+fimalgoritmo
 
 ```
 
@@ -31,13 +39,20 @@ até (temp >= -50) e (temp <= 60)
 O comando `enquanto / faça` testa a expressão lógica **antes** de executar o bloco de instruções. Enquanto a condição resultar em **verdadeiro**, o comando (simples ou composto) é repetido; se a condição já iniciar como **falsa**, o laço não é executado nenhuma vez. Para evitar *loops* infinitos, alguma variável envolvida na condição precisa ser alterada dentro do próprio laço.
 
 ```pascal
-{Processa leituras até receber um valor negativo (marca de parada)}
-ler (nota)
-enquanto nota >= 0 faça
-início
-    escrever ('Nota registrada: ', nota)
-    ler (nota) {Altera a variável de controle para a próxima avaliação}
-fim
+algoritmo "Repeticao_Enquanto"
+var
+   nota: real
+inicio
+   // Processa leituras ate receber um valor negativo (marca de parada)
+   escreva("Digite uma nota (negativo para sair): ")
+   leia(nota)
+   
+   enquanto nota >= 0 faca
+      escreval("Nota registrada: ", nota)
+      escreva("Digite a proxima nota (negativo para sair): ")
+      leia(nota) // Altera a variavel de controle para a proxima avaliacao
+   fimenquanto
+fimalgoritmo
 
 ```
 
@@ -46,15 +61,27 @@ fim
 O comando `para / faça` é indicado quando o número de repetições (ou o intervalo de variação) é **previamente conhecido**. No próprio cabeçalho são definidos a variável de controle, seu valor inicial, o incremento (positivo ou negativo, que pode ser omitido quando for `1`) e o valor final. Como boa prática, não se deve alterar o valor da variável de controle dentro do laço, e recomenda-se o uso de constantes para definir limites fixos.
 
 ```pascal
-{Lê e calcula a média de 30 alunos usando uma constante como limite}
-Constante: NALUNOS = 30
+algoritmo "Repeticao_Para"
+var
+   NALUNOS, contador: inteiro
+   nota1, nota2, nota3, media: real
+inicio
+   // Le e calcula a media de 30 alunos usando um limite fixo
+   NALUNOS <- 30
 
-para contador de 1 incr 1 até NALUNOS faça
-início
-    ler (nota1, nota2, nota3)
-    média <- (nota1 + nota2 + nota3) / 3
-    escrever (contador, média)
-fim
+   para contador de 1 ate NALUNOS passo 1 faca
+      escreval("--- Aluno ", contador, " ---")
+      escreva("Digite a nota 1: ")
+      leia(nota1)
+      escreva("Digite a nota 2: ")
+      leia(nota2)
+      escreva("Digite a nota 3: ")
+      leia(nota3)
+      
+      media <- (nota1 + nota2 + nota3) / 3
+      escreval("Aluno ", contador, " - Media: ", media:4:2)
+   fimpara
+fimalgoritmo
 
 ```
 
@@ -80,14 +107,16 @@ Vetor: temperaturas (real)
 A combinação natural para manipular vetores é o laço `para/faça`, utilizando a variável de controle como índice:
 
 ```pascal
+algoritmo "Exemplo_Vetor"
 var
-    temperaturas: vetor [1..5] de real
-    i: inteiro
-início
-    para i de 1 até 5 passo 1 faça
-        ler (temperaturas[i])
-    fimpara
-fim
+   temperaturas: vetor [1..5] de real
+   i: inteiro
+inicio
+   para i de 1 ate 5 passo 1 faca
+      escreva("Digite a temperatura ", i, ": ")
+      leia(temperaturas[i])
+   fimpara
+fimalgoritmo
 
 ```
 
@@ -118,62 +147,62 @@ Vamos construir um sistema modular que:
 ### Implementação em Pseudocódigo Estruturado
 
 ```pascal
-Algoritmo MonitoramentoEstacao
-{LE TEMPERATURAS COM VALIDACAO, CALCULA MEDIA E IDENTIFICA PICO DE CALOR}
+algoritmo "MonitoramentoEstacao"
+// LE TEMPERATURAS COM VALIDACAO, CALCULA MEDIA E IDENTIFICA PICO DE CALOR
 
-Constante: N = 4
+var
+   temperaturas: vetor [1..4] de real
+   media, maiorTemp: real
+   i: inteiro
 
-Variáveis:
-    temperaturas: vetor [1..N] de real
-    media, maiorTemp: real
-    i: inteiro
+// --- FUNCAO: CALCULA A MEDIA DO VETOR ---
+funcao CalcularMedia(): real
+var
+   k: inteiro
+   soma: real
+inicio
+   soma <- 0
+   para k de 1 ate 4 passo 1 faca
+      soma <- soma + temperaturas[k]
+   fimpara
+   retorne soma / 4
+fimfuncao
 
-{--- FUNÇÃO: CALCULA A MÉDIA DO VETOR ---}
-Função CalcularMedia: real
-Parâmetro de entrada: dados (vetor [1..N] de real)
-Variáveis locais:
-    k (inteiro)
-    soma (real)
-início
-    soma <- 0
-    para k de 1 até N passo 1 faça
-        soma <- soma + dados[k]
-    fimpara
-    CalcularMedia <- soma / N
-fim {CalcularMedia}
+// --- PROCEDIMENTO: ENCONTRA A MAIOR TEMPERATURA ---
+procedimento EncontrarMaior(var pico: real)
+var
+   k: inteiro
+inicio
+   pico <- temperaturas[1]
+   para k de 2 ate 4 passo 1 faca
+      se temperaturas[k] > pico entao
+         pico <- temperaturas[k]
+      fimse
+   fimpara
+fimprocedimento
 
-{--- PROCEDIMENTO: ENCONTRA A MAIOR TEMPERATURA ---}
-Procedimento EncontrarMaior
-Parâmetro de entrada: dados (vetor [1..N] de real)
-Parâmetro de saída: ref pico (real)
-Variável local: k (inteiro)
-início
-    pico <- dados[1]
-    para k de 2 até N passo 1 faça
-        se dados[k] > pico
-        então pico <- dados[k]
-    fimpara
-fim {EncontrarMaior}
+// --- PROGRAMA PRINCIPAL ---
+inicio
+   // 1. Leitura com consistencia de dados
+   para i de 1 ate 4 passo 1 faca
+      repita
+         escreva("Digite a temperatura ", i, " (-50 a 60): ")
+         leia(temperaturas[i])
+         se (temperaturas[i] < -50) ou (temperaturas[i] > 60) entao
+            escreval("Valor invalido! Tente novamente.")
+         fimse
+      ate (temperaturas[i] >= -50) e (temperaturas[i] <= 60)
+   fimpara
 
-{--- PROGRAMA PRINCIPAL ---}
-início
-    {1. Leitura com consistência de dados}
-    para i de 1 até N passo 1 faça
-        repita
-            escrever ('Digite a temperatura ', i, ' (-50 a 60):')
-            ler (temperaturas[i])
-        até (temperaturas[i] >= -50) e (temperaturas[i] <= 60)
-    fimpara
+   // 2. Processamento via Subprogramas
+   media <- CalcularMedia()
+   EncontrarMaior(maiorTemp)
 
-    {2. Processamento via Subprogramas}
-    media <- CalcularMedia(temperaturas)
-    execute EncontrarMaior(temperaturas, maiorTemp)
-
-    {3. Saída dos resultados}
-    escrever ('Temperatura Média: ', media)
-    escrever ('Maior Temperatura Registrada: ', maiorTemp)
-fim
-
+   // 3. Saida dos resultados
+   escreval("")
+   escreval("Temperatura Media: ", media:4:2)
+   escreval("Maior Temperatura Registrada: ", maiorTemp:4:2)
+fimalgoritmo
 ```
 
 ### Fluxo de Chamadas
